@@ -13,6 +13,7 @@ PowerAuth 2.0 Push Server is an optional application that facilitates sending AP
 ## Reference manual
 
 - [[PowerAuth 2.0 Push Server RESTful API|Push-Server-API]]
+- [[PowerAuth 2.0 Push Server Database Structure|Push-Server-Database]]
 
 # License
 
