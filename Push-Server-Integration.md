@@ -54,6 +54,8 @@ public class DeviceRegistrationController {
     @Autowired
     private PushServerClient pushServerClient;
 
+    private static final Long APP_ID = 1; // Replace by your app ID
+
     @RequestMapping(value="device/create", method = RequestMethod.POST)
     public @ResponseBody String registerDevice(@RequestBody Map<String,String> request) {
 
@@ -70,7 +72,7 @@ public class DeviceRegistrationController {
         }
 
         // Register the device and return response
-        boolean result = pushServerClient.registerDevice(token, platform, activationId);
+        boolean result = pushServerClient.registerDevice(APP_ID, token, platform, activationId);
         if (result) {
             return "OK"
         } else {
@@ -80,34 +82,7 @@ public class DeviceRegistrationController {
 }
 ```
 
-In case you would like to assure strong bonding of the token right after login, you can add device registration call right in your login method as well, for example like this (note that the client app must send the push token with the login request):
-
-```java
-@Controller
-@RequestMapping(value = "session")
-public class AuthenticationController {
-
-  @RequestMapping(value = "login", method = RequestMethod.POST)
-  @PowerAuth(resourceId = "/session/login")
-  public @ResponseBody PowerAuthAPIResponse<String> login(@RequestBody Map<String, String> request, PowerAuthApiAuthentication apiAuthentication) {
-
-      // Get the values from the request
-      String platform = request.get("platform");
-      String token = request.get("push_token")
-
-      // Perform the classic login procedure by adding authentication object to your context
-      SecurityContextHolder.getContext().setAuthentication(apiAuthentication);
-
-      // Get activation ID right from the authentication object
-      String activationId = apiAuthentication.getActivationId();
-
-      // Register the device and return response
-      boolean result = pushServerClient.registerDevice(token, platform, activationId);
-
-      return new PowerAuthAPIResponse<String>("OK", null);
-  }
-}
-```
+The code checks for `PowerAuthApiAuthentication` instance in the security context and if it is present, it binds the activation ID with the push service token.
 
 **Note: We are using 'dummy' request (Map<String,String>) and response (String) objects. Replace them with your proprietary classes.**
 
@@ -119,19 +94,28 @@ Push Producer Application is any application that sends push notification reques
 // Prepare push message body
 PushMessage push = new PushMessage();
 push.setUserId("123");
-push.setAppId(2);
 push.setSilent(false);
 push.setPersonal(true);
 push.setEncrypted(true);
 push.getMessage().setTitle("Balance update");
 push.getMessage().setBody("Your balance is now $745.00");
+push.getMessage().setSound("default");
+push.getMessage().setBadge(1);
+push.getMessage().setCategory("balance");
+push.getMessage().setCollapseKey("balance");
 push.getMessage().setValidUntil(ISODate("2016-10-12T11:20:04Z").date());
 
+// Add custom message data attributes
+Map<String,Object> extras = new HashMap<>();
+extras.put("customKey", "customValue");
+extras.put("customDate", new Date());
+push.getMessage().setExtras(extras);
+
 // Send single push message
-pushServerClient.sendNotification(push);
+pushServerClient.sendNotification(APP_ID, push);
 
 // Send push message batch
 List<PushMessage> messageList = new ArrayList<>();
 messageList.add(push);
-pushServerClient.sendNotificationBatch(messageList);
+pushServerClient.sendNotificationBatch(APP_ID, messageList);
 ```
