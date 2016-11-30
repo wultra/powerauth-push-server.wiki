@@ -96,7 +96,7 @@ PushMessage push = new PushMessage();
 push.setUserId("123");
 push.setSilent(false);
 push.setPersonal(true);
-push.setEncrypted(true);
+push.setEncrypted(true); // experimental
 push.getMessage().setTitle("Balance update");
 push.getMessage().setBody("Your balance is now $745.00");
 push.getMessage().setSound("default");
