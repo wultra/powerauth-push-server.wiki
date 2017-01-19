@@ -57,7 +57,7 @@ PowerAuth 2.0 Push Server uses [Pushy](https://github.com/relayrides/pushy) to s
 
 ### APNL and Tomcat 8.0
 
-Put `apnl-boot` library in `${CATALINA_HOME}/lib` folder and make sure to start Tomcat with `-Xbootclasspath/p:${CATALINA_HOME}/lib/alpn-boot.jar` parameters, so that the library is on classpath.
+Put `apnl-boot` library in `${CATALINA_HOME}/lib` folder and make sure to start Tomcat with `-Xbootclasspath/p:${CATALINA_HOME}/lib/alpn-boot.jar` (available [here](https://mvnrepository.com/artifact/org.mortbay.jetty.alpn/alpn-boot)) parameters, so that the library is on classpath.
 
 ## Deploying Push Server
 
