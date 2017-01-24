@@ -51,13 +51,13 @@ The PowerAuth 2.0 Push Server requires several new tables to be set up - refer t
 
 The new tables may or may not reside in the same database that you use for your PowerAuth 2.0 deployment.
 
-## Setting up APNL
+## Setting up ALPN
 
 PowerAuth 2.0 Push Server uses [Pushy](https://github.com/relayrides/pushy) to send notifications. Since Pushy uses the new HTTP/2 interface for sending APNs messages, underlying server must support this protocol. As a result, Java runtime / application container must support HTTP/2 as well.
 
 ### APNL and Tomcat 8.0
 
-Put `apnl-boot` library (available [here](https://mvnrepository.com/artifact/org.mortbay.jetty.alpn/alpn-boot)) in `${CATALINA_HOME}/lib` folder and make sure to start Tomcat with `-Xbootclasspath/p:${CATALINA_HOME}/lib/alpn-boot.jar` parameters, so that the library is on classpath.
+Put `alpn-boot` library (available [here](https://mvnrepository.com/artifact/org.mortbay.jetty.alpn/alpn-boot)) in `${CATALINA_HOME}/lib` folder and make sure to start Tomcat with `-Xbootclasspath/p:${CATALINA_HOME}/lib/alpn-boot.jar` parameters, so that the library is on classpath.
 
 ## Deploying Push Server
 
