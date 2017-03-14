@@ -24,11 +24,11 @@ All error responses that are produced by the PowerAuth 2.0 Push Server have foll
 
 ```json
 {
-	"status": "ERROR",
-	"responseObject": {
-		"code": "ERROR_CODE",
-		"message": "ERROR_MESSAGE_IN_ENGLISH"
-	}
+    "status": "ERROR",
+    "responseObject": {
+        "code": "ERROR_CODE",
+        "message": "ERROR_MESSAGE_IN_ENGLISH"
+    }
 }
 ```
 
@@ -56,7 +56,7 @@ _Note: Since this endpoint is usually called by the back-end service, it is not 
 
 ```json
 {
-	"appId": 2,
+    "appId": 2,
     "token": "1234567890987654321234567890",
     "platform": "ios",
     "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412"
@@ -138,7 +138,7 @@ Removes registered device based on the push token value.
 
 ```json
 {
-	"appId": 2,
+    "appId": 2,
     "token": "12456789098321234567890"
 }
 ```
@@ -177,26 +177,26 @@ Sends a single push message to given user via provided application (optionally t
 
 ```json
 {
-	"appId": 2,
-	"push": {
-	    "userId": "123",
-	    "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
-	    "silent": true,
-	    "personal": true,
-	    "encrypted": false,
-	    "message": {
-	        "title": "Balance update",
-	        "body": "Your balance is now $745.00",
-	        "badge": 3,
-	        "sound": "riff.wav",
-	        "category": "balance-update",
-			"collapseKey": "balance-update",
-	        "validUntil": "2016-10-12T11:20:04Z",
-	        "extras": {
-	            "_comment": "Any custom data."
-	        }
-	    }
-	}
+    "appId": 2,
+    "push": {
+        "userId": "123",
+        "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
+        "silent": true,
+        "personal": true,
+        "encrypted": false,
+        "message": {
+            "title": "Balance update",
+            "body": "Your balance is now $745.00",
+            "badge": 3,
+            "sound": "riff.wav",
+            "category": "balance-update",
+            "collapseKey": "balance-update",
+            "validUntil": "2016-10-12T11:20:04Z",
+            "extras": {
+                "_comment": "Any custom data."
+            }
+        }
+    }
 }
 ```
 
@@ -234,27 +234,27 @@ Sends a message message batch - each item in the batch represents a message to g
 
 ```json
 {
-	"app_id": 2,
+    "app_id": 2,
     "batch": [
-		{
-		    "userId": "123",
-		    "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
-		    "silent": true,
-		    "personal": true,
-		    "encrypted": false,
-		    "message": {
-		        "title": "Balance update",
-		        "body": "Your balance is now $745.00",
-		        "badge": 3,
-		        "sound": "riff.wav",
-		        "category": "balance-update",
-				"collapseKey": "balance-update",
-		        "validUntil": "2016-10-12T11:20:04Z",
-		        "extras": {
-		            "_comment": "Any custom data."
-		        }
-		    }
-		}
+        {
+            "userId": "123",
+            "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
+            "silent": true,
+            "personal": true,
+            "encrypted": false,
+            "message": {
+                "title": "Balance update",
+                "body": "Your balance is now $745.00",
+                "badge": 3,
+                "sound": "riff.wav",
+                "category": "balance-update",
+                "collapseKey": "balance-update",
+                "validUntil": "2016-10-12T11:20:04Z",
+                "extras": {
+                    "_comment": "Any custom data."
+                }
+            }
+        }
     ]
 }
 ```
@@ -269,17 +269,17 @@ Sends a message message batch - each item in the batch represents a message to g
 {
     "status": "OK",
     "result": {
-		"ios": {
-			"sent": "1",
-			"failed": "0",
-			"total": "1"
-		},
-		"android": {
-			"sent": "1",
-			"failed": "0",
-			"total": "1"
-		}
-	}
+        "ios": {
+            "sent": "1",
+            "failed": "0",
+            "total": "1"
+        },
+        "android": {
+            "sent": "1",
+            "failed": "0",
+            "total": "1"
+        }
+    }
 }
 ```
 
