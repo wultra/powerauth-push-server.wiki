@@ -7,6 +7,8 @@ Following endpoints are published in PowerAuth 2.0 Push Server RESTful API:
 - [`/push/device/remove`](#remove-device-registration) - Remove a device registration based on push token.
 - [`/push/message/send`](#send-a-single-message) - Send a single message to provided device.
 - [`/push/message/batch/send`](#send-a-message-batch) - Send a message batch to multiple devices.
+- [`/push/service/hello`](#hello-endpoint) - Send a basic ping to the server.
+- [`/push/service/status`](#system-status-endpoint) - Send a system status request to the server.
 
 ## Error handling
 
@@ -278,5 +280,73 @@ Sends a message message batch - each item in the batch represents a message to g
 			"total": "1"
 		}
 	}
+}
+```
+
+## Hello Endpoint
+
+Sends a basic ping to the endpoint.
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>GET</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/push/service/hello</code></td>
+	</tr>
+</table>
+
+### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+### Response
+
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "status": "OK"
+}
+```
+
+## System Status Endpoint
+
+Sends a system status request, with basic information about the running app.
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>GET</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/push/service/service</code></td>
+	</tr>
+</table>
+
+### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+### Response
+
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+	"status" : "OK",
+	"applicationName" : "powerauth-push",
+	"applicationDisplayName" : "PowerAuth 2.0 Push Server",
+    "applicationEnvironment" : "",
+	"timestamp" : "2017-03-14T14:54:14Z"
 }
 ```
