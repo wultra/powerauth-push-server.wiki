@@ -326,7 +326,7 @@ Sends a system status request, with basic information about the running app.
 	</tr>
 	<tr>
 		<td>Resource URI</td>
-		<td><code>/push/service/service</code></td>
+		<td><code>/push/service/status</code></td>
 	</tr>
 </table>
 
