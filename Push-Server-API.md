@@ -343,10 +343,10 @@ Sends a system status request, with basic information about the running app.
 
 ```json
 {
-	"status" : "OK",
-	"applicationName" : "powerauth-push",
-	"applicationDisplayName" : "PowerAuth 2.0 Push Server",
+    "status" : "OK",
+    "applicationName" : "powerauth-push",
+    "applicationDisplayName" : "PowerAuth 2.0 Push Server",
     "applicationEnvironment" : "",
-	"timestamp" : "2017-03-14T14:54:14Z"
+    "timestamp" : "2017-03-14T14:54:14Z"
 }
 ```
