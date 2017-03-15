@@ -33,9 +33,12 @@ Columns:
 |------|------|---------|------|
 | id | BIGINT(20) | primary key, index, autoincrement | Unique credential record ID. |
 | app_id | BIGINT(20) | index | Associated application ID |
-| ios | BLOB | - | Binary representation of P12 file with certificate used for Apple's APNs service. |
-| ios_password | VARCHAR(255) | - | Password used to protect the P12 key. |
-| android | TEXT | - | Base64 encoded token (API_KEY) used for Google's FCM service. |
+| ios_key_id | VARCHAR(255) | - | Key ID used for identifying a private key in APNs service. |
+| ios_private_key | BLOB | - | Binary representation of P8 file with private key used for Apple's APNs service. |
+| ios_team_id | VARCHAR(255) | - | Team ID used for sending push notifications. |
+| ios_bundle | VARCHAR(255) | - | Application bundle ID, used as a APNs "topic". |
+| android_server_key | TEXT | - | Base64 encoded token (SERVER_KEY) used for Google's FCM service. |
+| android_bundle | VARCHAR(255) | - | Application package name, used as a reference to application. |
 
 ### Push Messages Database
 
