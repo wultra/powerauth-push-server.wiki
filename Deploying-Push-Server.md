@@ -27,6 +27,14 @@ The credentials are stored in the `pa_integration` table.
 
 _Note: For SOAP interface, PowerAuth 2.0 Server uses WS-Security, `UsernameToken` validation (plain text password). The RESTful interface is secured using Basic HTTP Authentication (pre-emptive)._
 
+## Disabling SSL Validation During Development
+
+_(optional)_ While this is **strongly discouraged in production environment** (we cannot emphasize this enough), some development environments may use self-signed certificate for HTTPS communication. In case PowerAuth 2.0 SOAP service uses HTTPS with such certificate, and in case you are not able to correctly configure a custom keystore in your server container, you may disable SSL certificate validation by setting this property:
+
+```bash
+powerauth.service.ssl.acceptInvalidSslCertificate=true
+```
+
 ## Connecting to Database
 
 The default database connectivity parameters in `powerauth-push-server.war` are following (MySQL defaults):
