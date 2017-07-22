@@ -2,8 +2,8 @@ In order to register devices and send push notifications, the Push Server needs 
 
 ## Prerequisites for the tutorial
 
-- Running PowerAuth 2.0 Server with available SOAP interface.
-- Running PowerAuth 2.0 Push Server with available RESTful interface.
+- Running PowerAuth Server with available SOAP interface.
+- Running PowerAuth Push Server with available RESTful interface.
 - Knowledge of applications based on Spring Framework.
 - Software: IDE - Spring Tool Suite, Java EE Application Server (Pivotal Server, Tomcat, ...)
 
@@ -23,7 +23,7 @@ In order to be able to implement integration easily, add Push Server client Mave
 
 ### Prepare a Service Client Configuration
 
-In order to connect to the PowerAuth 2.0 Push Server, you need to add following configuration:
+In order to connect to the PowerAuth Push Server, you need to add following configuration:
 
 ```java
 @Configuration
@@ -54,14 +54,14 @@ public class DeviceRegistrationController {
     @Autowired
     private PushServerClient pushServerClient;
 
-    private static final Long APP_ID = 1; // Replace by your app ID
+    private static final Long APP_ID = 1; // Replace by your app ID or use a configuration class
 
     @RequestMapping(value="device/create", method = RequestMethod.POST)
     public @ResponseBody String registerDevice(@RequestBody Map<String,String> request) {
 
         // Get the values from the request
         String platform = request.get("platform");
-        String token = request.get("push_token")
+        String token = request.get("push_token");
 
         // Check if the context is authenticated - if it is, add activation ID.
         // This assures that the activation is assigned with a correct device.
@@ -72,11 +72,11 @@ public class DeviceRegistrationController {
         }
 
         // Register the device and return response
-        boolean result = pushServerClient.registerDevice(APP_ID, token, platform, activationId);
+        boolean result = pushServerClient.registerDevice(APP_ID, token, MobilePlatform.valueOf(platform), activationId);
         if (result) {
-            return "OK"
+            return "OK";
         } else {
-            return "NOT_OK"
+            return "NOT_OK";
         }
     }
 }
