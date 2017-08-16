@@ -4,7 +4,7 @@ Push Server is a Java EE application (packaged as an executable WAR file) that c
 
 You can download the latest `powerauth-push-server.war` at the releases page:
 
-- https://github.com/lime-company/lime-security-powerauth/releases
+- https://github.com/lime-company/powerauth-push-server/releases
 
 ## Configuring Push Server
 
