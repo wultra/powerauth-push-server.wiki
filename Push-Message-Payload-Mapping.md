@@ -34,6 +34,10 @@ Attributes of the abstract push message object are mapped to APNS payload in fol
 | `validUntil`                    | Message expiration time on APNS servers (technical attribute), mapped to `apns-expiration` HTTP header. |
 | `extras[key:value]`             | _custom payload keys_  |
 
+For the documentation of the APNS payload reference, please read the official Apple documentation:
+
+- [Local and Remote Notification Programming Guide](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/APNSOverview.html#//apple_ref/doc/uid/TP40008194-CH8-SW1)
+
 ### Silent Messages
 
 In case a push message is marked with the `silent` flag, we add `content-available = 1` key to the `aps` payload.
@@ -52,6 +56,10 @@ Attributes of the abstract push message object are mapped to FCM payload in foll
 | `collapseKey`                   | `collapse_key`         |
 | `validUntil`                    | _ignored_              |
 | `extras[key:value]`             | `data`                 |
+
+For the documentation of the FCM payload reference, please read the official Google documentation:
+
+- [Cloud Messaging - About FCM Messages](https://firebase.google.com/docs/cloud-messaging/concept-options)
 
 ### Silent Messages
 
