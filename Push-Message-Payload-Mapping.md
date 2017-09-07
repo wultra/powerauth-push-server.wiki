@@ -23,7 +23,7 @@ public class PushMessageBody {
 
 Attributes of the abstract push message object are mapped to APNS payload in following way:
 
-| Abstract Push Message Attribute | APNS Mapped Attributes |
+| Abstract Message Attribute      | APNS Mapped Attributes |
 |---------------------------------|------------------------|
 | `title`                         | `aps.alert.title`      |
 | `body`                          | `aps.alert.body`       |
@@ -31,7 +31,7 @@ Attributes of the abstract push message object are mapped to APNS payload in fol
 | `category`                      | `aps.category`         |
 | `sound`                         | `aps.sound`            |
 | `collapseKey`                   | `aps.thread-id`        |
-| `validUntil`                    | Message expiration time on APNS servers (technical attribute). |
+| `validUntil`                    | Message expiration time on APNS servers (technical attribute), mapped to `apns-expiration` HTTP header. |
 | `extras[key:value]`             | _custom payload keys_  |
 
 ### Silent Messages
@@ -42,7 +42,7 @@ In case a push message is marked with the `silent` flag, we add `content-availab
 
 Attributes of the abstract push message object are mapped to FCM payload in following way:
 
-| Abstract Push Message Attribute | APNS Mapped Attributes |
+| Abstract Message Attribute      | APNS Mapped Attributes |
 |---------------------------------|------------------------|
 | `title`                         | `notification.title`   |
 | `body`                          | `notification.body`    |
