@@ -466,10 +466,10 @@ Delete a specific campaign. Also users associated with this campaign are going t
 </tr>
 <tr>
 <td>Resource URI</td>
-<td>/push/campaign/<b><i>id</b></i>/delete</td>
+<td>/push/campaign/${ID}/delete</td>
 </tr>
 <tr>
-<td>Var <b><i>id</b></i> </td>
+<td>Var ${ID} </td>
 <td>Campaign identifier</td>
 </tr>
 </table>
@@ -508,10 +508,10 @@ Return details of a specific campaign.
 </tr>
 <tr>
 <td>Resource URI</td>
-<td>/push/campaign/<b><i>id</b></i>/detail</td>
+<td>/push/campaign/${ID}/detail</td>
 </tr>
 <tr>
-<td>Var <b><i>id</b></i> </td>
+<td>Var ${ID} </td>
 <td>Campaign identifier</td>
 </tr>
 </table>
@@ -625,10 +625,10 @@ Associate users to a specific campaign. Users are identified in request body as 
 </tr>
 <tr>
 <td>Resource URI</td>
-<td>/push/campaign/<b><i>id</b></i>/user/add</td>
+<td>/push/campaign/${ID}/user/add</td>
 </tr>
 <tr>
-<td>Var <b><i>id</b></i> </td>
+<td>Var ${ID} </td>
 <td>Campaign identifier</td>
 </tr>
 </table>
@@ -665,18 +665,18 @@ Return list users from a specific campaign. Users are shown in paginated format 
 </tr>
 <tr>
 <td>Resource URI</td>
-<td>/push/campaign/<b><i>id</b></i>/user/list?page=<b><i>page</b></i>&size=<b><i>size</b></i></td>
+<td>/push/campaign/${ID}/user/list?page=${PAGE}&size=${SIZE}</td>
 </tr>
 <tr>
-<td>Var <b><i>id</b></i> </td>
+<td>Var ${ID} </td>
 <td>Campaign identifier</td>
 </tr>
 <tr>
-<td>Var <b><i>page</b></i> </td>
+<td>Var ${PAGE} </td>
 <td>Nubmer of page to show</td>
 </tr>
 <tr>
-<td>Var <b><i>size</b></i></td>
+<td>Var ${SIZE}</td>
 <td>Number of elements per page</td>
 </tr>
 </table>
@@ -718,10 +718,10 @@ Delete users associated with a specific campaign. Users are identified request b
 </tr>
 <tr>
 <td>Resource URI</td>
-<td>/push/campaign/<b><i>id</b></i>/user/delete</td>
+<td>/push/campaign/${ID}/user/delete</td>
 </tr>
 <tr>
-<td>Var <b><i>id</b></i> </td>
+<td>Var ${ID} </td>
 <td>Campaign identifier</td>
 </tr>
 </table>
@@ -759,9 +759,9 @@ Send message from a specific campaign on test user to check rightness of that ca
 </tr>
 <tr>
 <td>Resource URI</td>
-<td>/push/campaign/<b><i>id</b></i>/test/send</td>
+<td>/push/campaign/${ID}/test/send</td>
 <tr>
-<td>Var <b><i>id</b></i> </td>
+<td>Var ${ID} </td>
 <td>Campaign identifier</td>
 </tr>
 </tr>
@@ -801,10 +801,10 @@ If sending was successful then `sent` parameter is set on _true_ and `timestampS
 </tr>
 <tr>
 <td>Resource URI</td>
-<td>/push/campaign/<b><i>id</b></i>/send</td>
+<td>/push/campaign/${ID}/send</td>
 </tr>
 <tr>
-<td>Var <b><i>id</b></i> </td>
+<td>Var ${ID} </td>
 <td>Campaign identifier</td>
 </tr>
 </table>
