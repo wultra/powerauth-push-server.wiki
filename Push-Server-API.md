@@ -22,15 +22,15 @@ Following endpoints are published in PowerAuth 2.0 Push Server RESTful API:
 - extensive details stored in `responsetObject`
 
 #### `GET`
-- [/push/campaign/<b><i>id</b></i>/detail](#get-campaign) - Return specific campaign
+- [/push/campaign/${ID}/detail](#get-campaign) - Return specific campaign
 - [/push/campaign/list/?all={true|false}](#get-list-of-campaigns) - Return actual list of campaigns
-- [/push/campaign/<b><i>id</b></i>/user/list?page=**_page_**&size=**_size_**](#get-users-from-campaign) - Return paged list of users from specific campaign
+- [/push/campaign/${ID}/user/list?page=${PAGE}&size=${SIZE}](#get-users-from-campaign) - Return paged list of users from specific campaign
 - [/push/service/status](#service-status) - Return status of service
 
 #### `POST`
 - [/push/campaign/create](#create-campaign) - Create new campaign
-- [/push/campaign/<b><i>id</b></i>/delete](#delete-campaign) - Delete specific campaign
-- [/push/campaign/<b><i>id</b></i>/user/delete](#delete-users-from-campaign) - Delete users from specific campaign
+- [/push/campaign/${ID}/delete](#delete-campaign) - Delete specific campaign
+- [/push/campaign/${ID}/user/delete](#delete-users-from-campaign) - Delete users from specific campaign
 - [/push/device/create](#create-device) - Create new device registration
 - [/push/device/delete](#delete-device) - Remove registered device
 - [/push/message/send](#send-message) - Send single message to provided device
@@ -38,7 +38,7 @@ Following endpoints are published in PowerAuth 2.0 Push Server RESTful API:
 
 
 #### `PUT`
-- [/push/campaign/<b><i>id</b></i>/user/add](#add-users-to-campaign) - Add users to specific campaign
+- [/push/campaign/${ID}/user/add](#add-users-to-campaign) - Add users to specific campaign
 - [/push/device/status/update](#update-device-status) - Update the status of the activation so that when activation associated with given device is not active, no notifications are sent to the device.
 
 ### Error Handling
@@ -50,7 +50,6 @@ PowerAuth 2.0 Push Server uses following format for error response body, accompa
 |OK      |200          |No issue|
 |ERROR   |400          |Issue with a request format, or issue of the business logic|
 |ERROR   |401          | Unauthorized, invalid security token configuration|
-
 
 All error responses that are produced by the PowerAuth 2.0 Push Server have following body:
 
@@ -349,6 +348,7 @@ Sends a message message batch - each item in the batch represents a message to g
     }
 }
 ```
+
 - `appID` - Application that notification is using.
 - `push` - Represents notification.
 - `silent` - Sent silent push notification (If _true_, no system UI is displayed).
@@ -415,7 +415,6 @@ Create a campaign with application that campaign is using and certain message th
 </tr>
 </table>
 
-
 ```json
 {
     "requestObject": {
@@ -451,6 +450,7 @@ _note: identifier of campaign is generated automatically_
     }
 }
 ```
+
 - `id` - Assigned ID to campaign.
 
 ### Delete Campaign
