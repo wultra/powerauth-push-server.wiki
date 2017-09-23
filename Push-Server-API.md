@@ -12,49 +12,34 @@ Following endpoints are published in PowerAuth 2.0 Push Server RESTful API:
 
 ##### **Request**
 - Headers:
-- `Content-Type: application/json`
+    - `Content-Type: application/json`
 - required extensive details stored in `requestObject`
 
 #### **Response**
 - Status Code: `200`
 - Headers:
-- `Content-Type: application/json`
+    - `Content-Type: application/json`
 - extensive details stored in `responsetObject`
 
 #### `GET`
-- [/push/campaign/<b><i>id</b></i>/detail](#get-campaign)
-- Return specific campaign
-- [/push/campaign/list/?all={true|false}](#get-list-of-campaigns)
-- Return actual list of campaigns
-- [/push/campaign/<b><i>id</b></i>/user/list?page=**_page_**&size=**_size_**](#get-users-from-campaign)
-- Return paged list of users from specific campaign
-- [/push/service/status](#service-status)
-- Return status of service
+- [/push/campaign/<b><i>id</b></i>/detail](#get-campaign) - Return specific campaign
+- [/push/campaign/list/?all={true|false}](#get-list-of-campaigns) - Return actual list of campaigns
+- [/push/campaign/<b><i>id</b></i>/user/list?page=**_page_**&size=**_size_**](#get-users-from-campaign) - Return paged list of users from specific campaign
+- [/push/service/status](#service-status) - Return status of service
 
 #### `POST`
-- [/push/campaign/create](#create-campaign)
-- Create new campaign
-- [/push/campaign/<b><i>id</b></i>/delete](#delete-campaign)
-- Delete specific campaign
-- [/push/campaign/<b><i>id</b></i>/user/delete](#delete-users-from-campaign)
-- Delete users from specific campaign
-- [/push/device/create](#create-device)
-- Create new device registration
-- [/push/device/delete](#delete-device)
-- Remove registered device
-- [/push/message/send](#send-message)
-- Send single message to provided device
-- [/push/message/batch/send](#send-message-batch)
-- Send message batch to multiple devices
+- [/push/campaign/create](#create-campaign) - Create new campaign
+- [/push/campaign/<b><i>id</b></i>/delete](#delete-campaign) - Delete specific campaign
+- [/push/campaign/<b><i>id</b></i>/user/delete](#delete-users-from-campaign) - Delete users from specific campaign
+- [/push/device/create](#create-device) - Create new device registration
+- [/push/device/delete](#delete-device) - Remove registered device
+- [/push/message/send](#send-message) - Send single message to provided device
+- [/push/message/batch/send](#send-message-batch) - Send message batch to multiple devices
 
 
 #### `PUT`
-- [/push/campaign/<b><i>id</b></i>/user/add](#add-users-to-campaign)
-- Add users to specific campaign
-- [/push/device/status/update](#update-device-status)
-- Update the status of the activation so that when activation associated with given device is not active, no notifications are sent to the device.
-
-
+- [/push/campaign/<b><i>id</b></i>/user/add](#add-users-to-campaign) - Add users to specific campaign
+- [/push/device/status/update](#update-device-status) - Update the status of the activation so that when activation associated with given device is not active, no notifications are sent to the device.
 
 ### Error Handling
 
@@ -72,13 +57,14 @@ All error responses that are produced by the PowerAuth 2.0 Push Server have foll
 ```json
 
 {
-	"status": "ERROR",
-	"responseObject": {
-		"code": "ERROR_GENERIC",
-		"message": "Campaign with entered ID does not exist"
-	}
+    "status": "ERROR",
+    "responseObject": {
+        "code": "ERROR_GENERIC",
+        "message": "Campaign with entered ID does not exist"
+    }
 }
 ```
+
 - `status` - _OK_ | _ERROR_
 - `code` - _ERROR_GENERIC_ | _ERROR_DATABASE_
 - `message` - Message that describes certain error.
@@ -108,13 +94,13 @@ Send a system status response, with basic information about the running applicat
 
 ```json
 {
-	"status" : "OK",
-	"responseObject": {
-		"applicationName" : "powerauth-push",
-		"applicationDisplayName" : "PowerAuth 2.0 Push Server",
-		"applicationEnvironment" : "",
-		"timestamp" : "2017-03-14T14:54:14Z"
-	}  
+    "status" : "OK",
+    "responseObject": {
+        "applicationName" : "powerauth-push",
+        "applicationDisplayName" : "PowerAuth 2.0 Push Server",
+        "applicationEnvironment" : "",
+        "timestamp" : "2017-03-14T14:54:14Z"
+    }  
 }
 ```
 
@@ -151,14 +137,15 @@ _Note: Since this endpoint is usually called by the back-end service, it is not 
 
 ```json
 {
-	"requestObject": {
-		"appId": 2,
-		"token": "1234567890987654321234567890",
-		"platform": "ios",
-		"activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412"
-	}
+    "requestObject": {
+        "appId": 2,
+        "token": "1234567890987654321234567890",
+        "platform": "ios",
+        "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412"
+    }
 }
 ```
+
 - `appId` - Application that device is using.
 - `token` - Identifier for device.
 - `platform` - "_ios_ | _android_"
@@ -170,7 +157,7 @@ _Note: Activation ID is optional._
 
 ```json
 {
-	"status": "OK"
+    "status": "OK"
 }
 ```
 
@@ -194,12 +181,13 @@ Removes registered device based on the push token value.
 
 ```json
 {
-	"requestObject": {
-		"appId": 2,
-		"token": "12456789098321234567890"
-	}
+    "requestObject": {
+        "appId": 2,
+        "token": "12456789098321234567890"
+    }
 }
 ```
+
 - `appId` - Application that device is using.
 - `token` - Identifier for device.
 
@@ -207,7 +195,7 @@ Removes registered device based on the push token value.
 
 ```json
 {
-	"status": "OK"
+    "status": "OK"
 }
 ```
 
@@ -231,12 +219,13 @@ Update the status of given registration based on the associated activation statu
 
 ```json
 {
-	"requestObject": {
-		"activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
-		"status": "BLOCKED"
-	}
+    "requestObject": {
+        "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
+        "status": "BLOCKED"
+    }
 }
 ```
+
 - `activationId` - Identifier of activation.
 - `status` - Activation status.
 
@@ -244,7 +233,7 @@ Update the status of given registration based on the associated activation statu
 
 ```json
 {
-	"status": "OK"
+    "status": "OK"
 }
 ```
 
@@ -273,28 +262,28 @@ Sends a single push message to given user via provided application (optionally t
 
 ```json
 {
-	"requestObject": {
-		"appId": 2,
-		"pushMessage": {
-			"userId": "123",
-			"activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
-			"silent": true,
-			"personal": true,
-			"encrypted": false,
-			"message": {
-				"title": "Balance update",
-				"body": "Your balance is now $745.00",
-				"badge": 3,
-				"sound": "riff.wav",
-				"category": "balance-update",
-				"collapseKey": "balance-update",
-				"validUntil": "2016-10-12T11:20:04Z",
-				"extras": {
-					"_comment": "Any custom data."
-				}
-			}
-		}
-	}
+    "requestObject": {
+        "appId": 2,
+        "pushMessage": {
+            "userId": "123",
+            "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
+            "silent": true,
+            "personal": true,
+            "encrypted": false,
+            "message": {
+                "title": "Balance update",
+                "body": "Your balance is now $745.00",
+                "badge": 3,
+                "sound": "riff.wav",
+                "category": "balance-update",
+                "collapseKey": "balance-update",
+                "validUntil": "2016-10-12T11:20:04Z",
+                "extras": {
+                    "_comment": "Any custom data."
+                }
+            }
+        }
+    }
 }
 ```
 
@@ -310,7 +299,7 @@ Sends a single push message to given user via provided application (optionally t
 
 ```json
 {
-	"status": "OK"
+    "status": "OK"
 }
 ```
 
@@ -334,30 +323,30 @@ Sends a message message batch - each item in the batch represents a message to g
 
 ```json
 {
-	"requestObject": {
-		"app_id": 2,
-		"batch": [
-			{
-				"userId": "123",
-				"activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
-				"silent": true,
-				"personal": true,
-				"encrypted": false,
-				"message": {
-					"title": "Balance update",
-					"body": "Your balance is now $745.00",
-					"badge": 3,
-					"sound": "riff.wav",
-					"category": "balance-update",
-					"collapseKey": "balance-update",
-					"validUntil": "2016-10-12T11:20:04Z",
-					"extras": {
-						"_comment": "Any custom data."
-					}
-				}
-			}
-		]
-	}
+    "requestObject": {
+        "app_id": 2,
+        "batch": [
+            {
+                "userId": "123",
+                "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
+                "silent": true,
+                "personal": true,
+                "encrypted": false,
+                "message": {
+                    "title": "Balance update",
+                    "body": "Your balance is now $745.00",
+                    "badge": 3,
+                    "sound": "riff.wav",
+                    "category": "balance-update",
+                    "collapseKey": "balance-update",
+                    "validUntil": "2016-10-12T11:20:04Z",
+                    "extras": {
+                        "_comment": "Any custom data."
+                    }
+                }
+            }
+        ]
+    }
 }
 ```
 - `appID` - Application that notification is using.
@@ -371,25 +360,26 @@ Sends a message message batch - each item in the batch represents a message to g
 
 ```json
 {
-	"status": "OK",
-	"responseObject": {
-		"result": {
-			"ios": {
-				"sent": 1,
-				"pending": 0,
-				"failed": 0,
-				"total": 1
-			},
-			"android": {
-				"sent": 1,
-				"pending": 0,
-				"failed": 0,
-				"total": 1
-			}
-		}
-	}
+    "status": "OK",
+    "responseObject": {
+        "result": {
+            "ios": {
+                "sent": 1,
+                "pending": 0,
+                "failed": 0,
+                "total": 1
+            },
+            "android": {
+                "sent": 1,
+                "pending": 0,
+                "failed": 0,
+                "total": 1
+            }
+        }
+    }
 }
 ```
+
 - `result` - Information about sending notifications.
 - `sent` - Number of sent notifications.
 - `failed` - Number of failed notifications.
@@ -407,8 +397,6 @@ Further campaign comes with:
 - sending
 - sent status - Whether is sent or not.
 - devices - To prevent getting multiple messages on device. If there would be more than one user registered.
-
-
 
 ### Create Campaign
 [back on methods](#methods)
@@ -430,21 +418,21 @@ Create a campaign with application that campaign is using and certain message th
 
 ```json
 {
-	"requestObject": {
-		"appId": "2",
-		"message": {
-			"title": "Balance update",
-			"body": "Your balance is now $745.00",
-			"badge": 3,
-			"sound": "riff.wav",
-			"category": "balance-update",
-			"collapseKey": "balance-update",
-			"validUntil": "2016-10-12T11:20:04Z",
-			"extras": {
-				"_comment": "Any custom data."
-			}      
-		}
-	}
+    "requestObject": {
+        "appId": "2",
+        "message": {
+            "title": "Balance update",
+            "body": "Your balance is now $745.00",
+            "badge": 3,
+            "sound": "riff.wav",
+            "category": "balance-update",
+            "collapseKey": "balance-update",
+            "validUntil": "2016-10-12T11:20:04Z",
+            "extras": {
+                "_comment": "Any custom data."
+            }      
+        }
+    }
 }
 ```
 
@@ -457,10 +445,10 @@ _note: identifier of campaign is generated automatically_
 
 ```json
 {
-	"status": "OK",
-	"responseObject": {
-		"id": "123456789012345678901234567890"
-	}
+    "status": "OK",
+    "responseObject": {
+        "id": "123456789012345678901234567890"
+    }
 }
 ```
 - `id` - Assigned ID to campaign.
@@ -498,10 +486,10 @@ Delete a specific campaign. Also users associated with this campaign are going t
 
 ```json
 {
-	"status": "OK",
-	"responseObject" : {
-		"deleted" : true
-	}
+    "status": "OK",
+    "responseObject" : {
+        "deleted" : true
+    }
 }
 ```
 
@@ -528,32 +516,31 @@ Return details of a specific campaign.
 </tr>
 </table>
 
-
 #### **Response**
-
 
 ```json
 {
-	"status": "OK",
-	"responseObject": {
-		"id": "10",
-		"appId": 2,
-		"sent": "false",
-		"message": {
-			"title": "Balance update",
-			"body": "Your balance is now $745.00",
-			"badge": 3,
-			"sound": "riff.wav",
-			"category": "balance-update",
-			"collapseKey": "balance-update",
-			"validUntil": "2016-10-12T11:20:04Z",
-			"extras": {
-				"_comment": "Any custom data."
-			}
-		}
-	}
+    "status": "OK",
+    "responseObject": {
+        "id": "10",
+        "appId": 2,
+        "sent": "false",
+        "message": {
+            "title": "Balance update",
+            "body": "Your balance is now $745.00",
+            "badge": 3,
+            "sound": "riff.wav",
+            "category": "balance-update",
+            "collapseKey": "balance-update",
+            "validUntil": "2016-10-12T11:20:04Z",
+            "extras": {
+                "_comment": "Any custom data."
+            }
+        }
+    }
 }
 ```
+
 - `id` - Identifier of campaign.
 - `appId` - Identifier of application that campaign is using.
 - `sent` - Indicator if campaign was sent.
@@ -580,255 +567,254 @@ Return list of actually registered campaigns, based on `all` parameter. This par
 
 ```json
 {
-	"status": "OK",
-	"responseObject": [ {
-		"id": "10",
-		"appId": 2,
-		"sent": "false",
-		"message": {
-			"title": "Balance update",
-			"body": "Your balance is now $745.00",
-			"badge": 3,
-			"sound": "riff.wav",
-			"category": "balance-update",
-			"collapseKey": "balance-update",
-			"validUntil": "2016-10-12T11:20:04Z",
-			"extras": {
-				"_comment": "Any custom data."
-			}
-		}
-		}, {
-			"id": "11",
-			"appId": 3,
-			"sent": "true",
-			"message": {
-				"title": "Balance update",
-				"body": "Your balance is now $300.00",
-				"badge": 3,
-				"sound": "riff.wav",
-				"category": "balance-update",
-				"collapseKey": "balance-update",
-				"validUntil": "2017-10-12T11:20:04Z",
-				"extras": {
-					"_comment": "Any custom data."
-				}
-			}
-			}, {
-				"id": "25",
-				"appId": 2,
-				"sent": "false",
-				"message": { ... }
-				} ]
-			}
-			```
-			- array of campaigns
-			- `id` - Identifier of campaign.
-			- `appId` - Identifier of application that campaign is using.
-			- `sent` - Indicator if campaign was sent.
-			- `message` - parameters of message object are described [[here|Push-Message-Payload-Mapping]]
+    "status": "OK",
+    "responseObject": [
+         {
+             "id": "10",
+             "appId": 2,
+             "sent": "false",
+             "message": {
+                 "title": "Balance update",
+                 "body": "Your balance is now $745.00",
+                 "badge": 3,
+                 "sound": "riff.wav",
+                 "category": "balance-update",
+                 "collapseKey": "balance-update",
+                 "validUntil": "2016-10-12T11:20:04Z",
+                 "extras": {
+                     "_comment": "Any custom data."
+                 }
+             }
+        }, {
+            "id": "11",
+            "appId": 3,
+            "sent": "true",
+            "message": {
+                "title": "Balance update",
+                "body": "Your balance is now $300.00",
+                "badge": 3,
+                "sound": "riff.wav",
+                "category": "balance-update",
+                "collapseKey": "balance-update",
+                "validUntil": "2017-10-12T11:20:04Z",
+                "extras": {
+                    "_comment": "Any custom data."
+                }
+            }
+        }
+    ]
+}
+```
+
+- array of campaigns
+- `id` - Identifier of campaign.
+- `appId` - Identifier of application that campaign is using.
+- `sent` - Indicator if campaign was sent.
+- `message` - parameters of message object are described [[here|Push-Message-Payload-Mapping]]
+
+### Add Users To Campaign
+[back on methods](#methods)
+
+Associate users to a specific campaign. Users are identified in request body as an array of strings.
+
+#### **Request**
+<table>
+<tr>
+<td>Method</td>
+<td><code>POST</code></td>
+</tr>
+<tr>
+<td>Resource URI</td>
+<td>/push/campaign/<b><i>id</b></i>/user/add</td>
+</tr>
+<tr>
+<td>Var <b><i>id</b></i> </td>
+<td>Campaign identifier</td>
+</tr>
+</table>
+
+```json
+{
+    "requestObject": [
+        "1234567890",
+        "1234567891",
+        "1234567893"
+    ]
+}
+```
+- list of users
+
+#### **Response**
+
+```json
+{
+    "status": "OK"
+}
+```
+
+### Get Users From Campaign
+[back on methods](#methods)
+
+Return list users from a specific campaign. Users are shown in paginated format based on parameters assigned in URI.
+
+#### **Request**
+<table>
+<tr>
+<td>Method</td>
+<td><code>POST</code></td>
+</tr>
+<tr>
+<td>Resource URI</td>
+<td>/push/campaign/<b><i>id</b></i>/user/list?page=<b><i>page</b></i>&size=<b><i>size</b></i></td>
+</tr>
+<tr>
+<td>Var <b><i>id</b></i> </td>
+<td>Campaign identifier</td>
+</tr>
+<tr>
+<td>Var <b><i>page</b></i> </td>
+<td>Nubmer of page to show</td>
+</tr>
+<tr>
+<td>Var <b><i>size</b></i></td>
+<td>Number of elements per page</td>
+</tr>
+</table>
+
+#### **Response**
+
+```json
+{
+    "status": "OK",
+    "page": 0,
+    "size": 4,
+    "responseObject": {
+        "campaignId": "1234",
+        "users": [
+            "1234567890",
+            "1234567892",
+            "1234567893"
+        ]
+    }
+}
+```
+
+- `page` - Actual page listed
+- `size` - Chosen number of users per page
+- `campaignId` - ID of a chosen campaign
+- `users` - Array of users based on pagination parameters
 
 
-			### Add Users To Campaign
-			[back on methods](#methods)
+### Delete Users From Campaign
+[back on methods](#methods)
 
-			Associate users to a specific campaign. Users are identified in request body as an array of strings.
+Delete users associated with a specific campaign. Users are identified request body as an array of strings.
 
-			#### **Request**
-			<table>
-			<tr>
-			<td>Method</td>
-			<td><code>POST</code></td>
-			</tr>
-			<tr>
-			<td>Resource URI</td>
-			<td>/push/campaign/<b><i>id</b></i>/user/add</td>
-			</tr>
-			<tr>
-			<td>Var <b><i>id</b></i> </td>
-			<td>Campaign identifier</td>
-			</tr>
-			</table>
+#### **Request**
+<table>
+<tr>
+<td>Method</td>
+<td><code>POST</code></td>
+</tr>
+<tr>
+<td>Resource URI</td>
+<td>/push/campaign/<b><i>id</b></i>/user/delete</td>
+</tr>
+<tr>
+<td>Var <b><i>id</b></i> </td>
+<td>Campaign identifier</td>
+</tr>
+</table>
 
-			```json
-			{
-				"requestObject": [
-					"1234567890",
-					"1234567891",
-					"1234567893"
-				]
-			}
-			```
-			- list of users
-
-			#### **Response**
-
-			```json
-			{
-				"status": "OK"
-			}
-			```
-
-			### Get Users From Campaign
-			[back on methods](#methods)
-
-			Return list users from a specific campaign. Users are shown in paginated format based on parameters assigned in URI.
-
-			#### **Request**
-			<table>
-			<tr>
-			<td>Method</td>
-			<td><code>POST</code></td>
-			</tr>
-			<tr>
-			<td>Resource URI</td>
-			<td>/push/campaign/<b><i>id</b></i>/user/list?page=<b><i>page</b></i>&size=<b><i>size</b></i></td>
-			</tr>
-			<tr>
-			<td>Var <b><i>id</b></i> </td>
-			<td>Campaign identifier</td>
-			</tr>
-			<tr>
-			<td>Var <b><i>page</b></i> </td>
-			<td>Nubmer of page to show</td>
-			</tr>
-			<tr>
-			<td>Var <b><i>size</b></i></td>
-			<td>Number of elements per page</td>
-			</tr>
-			</table>
-
-			#### **Response**
-
-			```json
-			{
-				"status": "OK",
-				"page": 0,
-				"size": 4,
-				"responseObject": {
-					"campaignId": "1234",
-					"users": [
-						"1234567890",
-						"1234567892",
-						"1234567893"
-					]
-				}
-			}
-			```
-			- `page` - Actual page listed
-			- `size` - Chosen number of users per page
-			- `campaignId` - ID of a chosen campaign
-			- `users` - Array of users based on pagination parameters
+```json
+{
+    "requestObject": [
+        "1234567890",
+        "1234567891",
+        "1234567893"
+    ]
+}
+```
+- list of users
 
 
-			### Delete Users From Campaign
-			[back on methods](#methods)
+#### **Response**
 
-			Delete users associated with a specific campaign. Users are identified request body as an array of strings.
+```json
+{
+    "status": "OK"
+}
+```
 
-			#### **Request**
-			<table>
-			<tr>
-			<td>Method</td>
-			<td><code>POST</code></td>
-			</tr>
-			<tr>
-			<td>Resource URI</td>
-			<td>/push/campaign/<b><i>id</b></i>/user/delete</td>
-			</tr>
-			<tr>
-			<td>Var <b><i>id</b></i> </td>
-			<td>Campaign identifier</td>
-			</tr>
-			</table>
+### Send Test Campaign
+[back on methods](#methods)
 
-			```json
-			{
-				"requestObject": [
-					"1234567890",
-					"1234567891",
-					"1234567893"
-				]
-			}
-			```
-			- list of users
+Send message from a specific campaign on test user to check rightness of that campaign.
 
+#### **Request**
+<table>
+<tr>
+<td>Method</td>
+<td><code>POST</code></td>
+</tr>
+<tr>
+<td>Resource URI</td>
+<td>/push/campaign/<b><i>id</b></i>/test/send</td>
+<tr>
+<td>Var <b><i>id</b></i> </td>
+<td>Campaign identifier</td>
+</tr>
+</tr>
+</table>
 
-			#### **Response**
+```json
+{
+    "requestObject": {
+        "userId": "1234567890"
+    }
+}
+```
 
-			```json
-			{
-				"status": "OK"
-			}
-			```
-
-			### Send Test Campaign
-			[back on methods](#methods)
-
-			Send message from a specific campaign on test user to check rightness of that campaign.
-
-			#### **Request**
-			<table>
-			<tr>
-			<td>Method</td>
-			<td><code>POST</code></td>
-			</tr>
-			<tr>
-			<td>Resource URI</td>
-			<td>/push/campaign/<b><i>id</b></i>/test/send</td>
-			<tr>
-			<td>Var <b><i>id</b></i> </td>
-			<td>Campaign identifier</td>
-			</tr>
-			</tr>
-			</table>
-
-			```json
-			{
-				"requestObject": {
-					"userId": "1234567890"
-				}
-			}
-			```
-			- `userId` - ID of test user, usually "1234567890"
+- `userId` - ID of test user, usually "1234567890"
 
 
-			#### **Response**
+#### **Response**
 
-			```json
-			{
-				"status": "OK"
-			}
-			```
+```json
+{
+    "status": "OK"
+}
+```
 
-			### Send Campaign
-			[back on methods](#methods)
+### Send Campaign
+[back on methods](#methods)
 
-			Send message from a specific campaign to devices belonged to users associated with that campaign. Whereas each device gets a campaign only once.
+Send message from a specific campaign to devices belonged to users associated with that campaign. Whereas each device gets a campaign only once.
 
-			If sending was successful then `sent` parameter is set on _true_ and `timestampSent` is set on current time.
+If sending was successful then `sent` parameter is set on _true_ and `timestampSent` is set on current time.
 
-			#### **Request**
-			<table>
-			<tr>
-			<td>Method</td>
-			<td><code>POST</code></td>
-			</tr>
-			<tr>
-			<td>Resource URI</td>
-			<td>/push/campaign/<b><i>id</b></i>/send</td>
-			</tr>
-			<tr>
-			<td>Var <b><i>id</b></i> </td>
-			<td>Campaign identifier</td>
-			</tr>
-			</table>
+#### **Request**
+<table>
+<tr>
+<td>Method</td>
+<td><code>POST</code></td>
+</tr>
+<tr>
+<td>Resource URI</td>
+<td>/push/campaign/<b><i>id</b></i>/send</td>
+</tr>
+<tr>
+<td>Var <b><i>id</b></i> </td>
+<td>Campaign identifier</td>
+</tr>
+</table>
 
-			- empty request body
+- empty request body
 
-			#### **Response**
+#### **Response**
 
-			```json
-			{
-				"status": "OK"
-			}
-			```
+```json
+{
+    "status": "OK"
+}
+```
