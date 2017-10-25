@@ -1,10 +1,8 @@
-<a name="top"></a>
 Push Server provides a simple to use RESTful API for the 3rd party integration purposes. The API contains methods related with:
 - [Service](#service)
 - [Device](#device)
 - [Message](#message)
 - [Campaign](#campaign)
-
 
 Following endpoints are published in PowerAuth 2.0 Push Server RESTful API:
 
@@ -69,12 +67,11 @@ All error responses that are produced by the PowerAuth 2.0 Push Server have foll
 - `message` - Message that describes certain error.
 
 ## Service
-[back on top](#top)
 
 Describes basic information of application.
 
 ### Service Status
-[back on methods](#methods)
+
 
 Send a system status response, with basic information about the running application.
 
@@ -109,13 +106,11 @@ Send a system status response, with basic information about the running applicat
 - `timestamp` - Current time on application.
 
 ## Device
-[back on top](#top)
 
 Represents mobile device with iOS or Android that is capable to receive a push notification. Device has to first register with APNS or FCM to obtain push token.
 Then it has to forward the push token to the push server end-point. After that push server is able to send push notification to the device.
 
 ### Create Device
-[back on methods](#methods)
 
 Create a new device push token (platform specific). Optionally, the call may include also `activationId`, so that the token is associated with given user in the PowerAuth 2.0 Server.
 
@@ -161,7 +156,6 @@ _Note: Activation ID is optional._
 ```
 
 ### Delete Device
-[back on methods](#methods)
 
 Removes registered device based on the push token value.
 
@@ -199,7 +193,6 @@ Removes registered device based on the push token value.
 ```
 
 ### Update Device Status
-[back on methods](#methods)
 
 Update the status of given registration based on the associated activation status. This endpoint can help assure that registrations whose associated PowerAuth 2.0 activations are in non-active state cannot receive personal messages.
 
@@ -237,12 +230,10 @@ Update the status of given registration based on the associated activation statu
 ```
 
 ## Message
-[back on top](#top)
 
 Represents a single notification sent to the device. It provides an abstraction of APNS or FCM message payload.
 
 ### Send Message
-[back on methods](#methods)
 
 Sends a single push message to given user via provided application (optionally to the specific device represented by given `activationId`).
 
@@ -293,7 +284,6 @@ Sends a single push message to given user via provided application (optionally t
 - `encrypted` - If _true_, message payload is encrypted.
 - message object is described in [[here|Push-Message-Payload-Mapping]]
 
-
 #### **Response**
 
 ```json
@@ -303,7 +293,6 @@ Sends a single push message to given user via provided application (optionally t
 ```
 
 ### Send Message Batch
-[back on methods](#methods)
 
 Sends a message message batch - each item in the batch represents a message to given user via provided application (optionally to the specific device represented by given `activationId`).
 
@@ -386,7 +375,6 @@ Sends a message message batch - each item in the batch represents a message to g
 - `total` - Number of total notifications.
 
 ## Campaign
-[back on top](#top)
 
 Used for informing closed group of users about some certain announcement containing message object described [[here|Push-Message-Payload-Mapping]]
 
@@ -399,7 +387,6 @@ Further campaign comes with:
 - devices - To prevent getting multiple messages on device. If there would be more than one user registered.
 
 ### Create Campaign
-[back on methods](#methods)
 
 Create a campaign with application that campaign is using and certain message that contains parameters of message object.
 
@@ -454,7 +441,6 @@ _note: identifier of campaign is generated automatically_
 - `id` - Assigned ID to campaign.
 
 ### Delete Campaign
-[back on methods](#methods)
 
 Delete a specific campaign. Also users associated with this campaign are going to be deleted. If deletion was applied then deleted status is true.
 
@@ -496,7 +482,6 @@ Delete a specific campaign. Also users associated with this campaign are going t
 - `deleted` - Indicate if deletion was applied.
 
 ### Get Campaign
-[back on methods](#methods)
 
 Return details of a specific campaign.
 
@@ -504,7 +489,7 @@ Return details of a specific campaign.
 <table>
 <tr>
 <td>Method</td>
-<td><code>POST</code></td>
+<td><code>GET</code></td>
 </tr>
 <tr>
 <td>Resource URI</td>
@@ -547,7 +532,6 @@ Return details of a specific campaign.
 - `message` - parameters of message object are described [[here|Push-Message-Payload-Mapping]]
 
 ### Get List Of Campaigns
-[back on methods](#methods)
 
 Return list of actually registered campaigns, based on `all` parameter. This parameter decides if return campaigns that are 'only sent'(statement _false_) or return all registered campaigns (statement _true_).
 
@@ -555,7 +539,7 @@ Return list of actually registered campaigns, based on `all` parameter. This par
 <table>
 <tr>
 <td>Method</td>
-<td><code>POST</code></td>
+<td><code>GET</code></td>
 </tr>
 <tr>
 <td>Resource URI</td>
@@ -613,7 +597,6 @@ Return list of actually registered campaigns, based on `all` parameter. This par
 - `message` - parameters of message object are described [[here|Push-Message-Payload-Mapping]]
 
 ### Add Users To Campaign
-[back on methods](#methods)
 
 Associate users to a specific campaign. Users are identified in request body as an array of strings.
 
@@ -621,7 +604,7 @@ Associate users to a specific campaign. Users are identified in request body as 
 <table>
 <tr>
 <td>Method</td>
-<td><code>POST</code></td>
+<td><code>PUT</code></td>
 </tr>
 <tr>
 <td>Resource URI</td>
@@ -653,7 +636,6 @@ Associate users to a specific campaign. Users are identified in request body as 
 ```
 
 ### Get Users From Campaign
-[back on methods](#methods)
 
 Return list users from a specific campaign. Users are shown in paginated format based on parameters assigned in URI.
 
@@ -661,7 +643,7 @@ Return list users from a specific campaign. Users are shown in paginated format 
 <table>
 <tr>
 <td>Method</td>
-<td><code>POST</code></td>
+<td><code>GET</code></td>
 </tr>
 <tr>
 <td>Resource URI</td>
@@ -704,9 +686,7 @@ Return list users from a specific campaign. Users are shown in paginated format 
 - `campaignId` - ID of a chosen campaign
 - `users` - Array of users based on pagination parameters
 
-
 ### Delete Users From Campaign
-[back on methods](#methods)
 
 Delete users associated with a specific campaign. Users are identified request body as an array of strings.
 
@@ -735,8 +715,8 @@ Delete users associated with a specific campaign. Users are identified request b
     ]
 }
 ```
-- list of users
 
+- list of users
 
 #### **Response**
 
@@ -747,7 +727,6 @@ Delete users associated with a specific campaign. Users are identified request b
 ```
 
 ### Send Test Campaign
-[back on methods](#methods)
 
 Send message from a specific campaign on test user to check rightness of that campaign.
 
@@ -777,7 +756,6 @@ Send message from a specific campaign on test user to check rightness of that ca
 
 - `userId` - ID of test user, usually "1234567890"
 
-
 #### **Response**
 
 ```json
@@ -787,7 +765,6 @@ Send message from a specific campaign on test user to check rightness of that ca
 ```
 
 ### Send Campaign
-[back on methods](#methods)
 
 Send message from a specific campaign to devices belonged to users associated with that campaign. Whereas each device gets a campaign only once.
 
