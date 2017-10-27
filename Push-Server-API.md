@@ -31,13 +31,12 @@ Following endpoints are published in PowerAuth 2.0 Push Server RESTful API:
 - [/push/campaign/${ID}/user/delete](#delete-users-from-campaign) - Delete users from specific campaign
 - [/push/device/create](#create-device) - Create new device registration
 - [/push/device/delete](#delete-device) - Remove registered device
+- [/push/device/status/update](#update-device-status) - Update the status of the activation so that when activation associated with given device is not active, no notifications are sent to the device.
 - [/push/message/send](#send-message) - Send single message to provided device
 - [/push/message/batch/send](#send-message-batch) - Send message batch to multiple devices
 
-
 #### `PUT`
 - [/push/campaign/${ID}/user/add](#add-users-to-campaign) - Add users to specific campaign
-- [/push/device/status/update](#update-device-status) - Update the status of the activation so that when activation associated with given device is not active, no notifications are sent to the device.
 
 ### Error Handling
 
