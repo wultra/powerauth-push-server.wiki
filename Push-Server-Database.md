@@ -12,7 +12,7 @@ Here are the [bootstrap schemes for MySQL and Oracle](https://github.com/lime-co
 - [Push campaign devices](#push-campaign-devices-table)
 
 ### Push Devices Table
-[back on tables](#tables)
+
 
 **Table name**: `push_device`
 
@@ -34,7 +34,6 @@ Here are the [bootstrap schemes for MySQL and Oracle](https://github.com/lime-co
 | encryption_key_index | TEXT | - | Base64 encoded session index (`byte[]`) used to derive `encryption_key` from `KEY_TRANSPORT` key. |
 
 ### Push Service Credentials Table
-[back on tables](#tables)
 
 **Table name**: `push_credential`
 
@@ -54,7 +53,6 @@ Here are the [bootstrap schemes for MySQL and Oracle](https://github.com/lime-co
 | android_bundle | VARCHAR(255) | - | Application package name, used as a reference to application. |
 
 ### Push Messages Table
-[back on tables](#tables)
 
 **Table name**: `push_message`
 
@@ -76,7 +74,6 @@ Here are the [bootstrap schemes for MySQL and Oracle](https://github.com/lime-co
 | status | INT | - | Value indicating message send status. (-1 = FAILED, 0 = PENDING, 1 = SENT) |
 
 ### Push Campaigns Table
-[back on tables](#tables)
 
 **Table name**: `push_campaign`
 
@@ -94,7 +91,6 @@ Here are the [bootstrap schemes for MySQL and Oracle](https://github.com/lime-co
 | timestamp_sent | TIMESTAMP | - | Timestamp of campaign successful sending |
 
 ### Push Campaign Users Table
-[back on tables](#tables)
 
 **Table name**: `push_campaign_user`
 
@@ -110,7 +106,6 @@ Here are the [bootstrap schemes for MySQL and Oracle](https://github.com/lime-co
 | timestamp_created | TIMESTAMP | - | Timestamp of user creation |
 
 ### Push Campaign Devices Table
-[back on tables](#tables)
 
 **Table name**: `push_campaign_device`
 
