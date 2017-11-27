@@ -1,5 +1,7 @@
 PowerAuth 2.0 Push Server requires several new database tables in order to work.
 
+Here are the [bootstrap schemes for MySQL and Oracle](https://github.com/lime-company/powerauth-push-server/tree/develop/powerauth-push-docs/sql).
+
 ## Tables
 
 - [Push devices](#push-devices-table)
