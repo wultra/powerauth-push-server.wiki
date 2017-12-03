@@ -30,7 +30,12 @@ Following endpoints are published in PowerAuth 2.0 Push Server RESTful API:
 - `POST` [/push/message/send](#send-message) - Send single message to provided device
 - `POST` [/push/message/batch/send](#send-message-batch) - Send message batch to multiple devices
 
-#### Campaigns
+#### Sending Campaign Notifications
+
+- `POST` [/push/campaign/send/live/${id}](#send-campaign) - Send notifications to users from campaign
+- `POST` [/push/campaign/send/test/${id}](#send-test-campaign) - Send notification to test users
+
+#### Campaign Management
 
 - `POST` [/push/campaign/create](#create-campaign) - Create new campaign
 - `POST` [/push/campaign/${ID}/delete](#delete-campaign) - Delete specific campaign
@@ -743,7 +748,7 @@ Send message from a specific campaign on test user to check rightness of that ca
 </tr>
 <tr>
 <td>Resource URI</td>
-<td>/push/campaign/${ID}/test/send</td>
+<td>/push/campaign/send/test/${ID}</td>
 <tr>
 <td>Var ${ID} </td>
 <td>Campaign identifier</td>
@@ -783,7 +788,7 @@ If sending was successful then `sent` parameter is set on _true_ and `timestampS
 </tr>
 <tr>
 <td>Resource URI</td>
-<td>/push/campaign/${ID}/send</td>
+<td>/push/campaign/send/live/${ID}</td>
 </tr>
 <tr>
 <td>Var ${ID} </td>
