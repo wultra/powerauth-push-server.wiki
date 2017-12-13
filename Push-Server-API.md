@@ -47,7 +47,7 @@ Following endpoints are published in PowerAuth 2.0 Push Server RESTful API:
 
 #### Service Status
 
-- `GET` [/push/service/status](#service-status) - Return status of service
+- `GET` [/push/service/status](#service) - Return status of service
 
 ### Error Handling
 
