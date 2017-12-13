@@ -49,7 +49,7 @@ In case a push message is marked with the `silent` flag, we add `content-availab
 
 Attributes of the abstract push message object are mapped to FCM payload in following way:
 
-| Abstract Message Attribute      | APNS Mapped Attributes |
+| Abstract Message Attribute      | FCM Mapped Attributes |
 |---------------------------------|------------------------|
 | `title`                         | `notification.title`   |
 | `body`                          | `notification.body`    |
