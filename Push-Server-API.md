@@ -204,7 +204,7 @@ Removes registered device based on the push token value.
 
 ### Update Device Status
 
-Update the status of given registration based on the associated activation status. This endpoint can help assure that registrations whose associated PowerAuth 2.0 activations are in non-active state cannot receive personal messages.
+Update the status of given device registration based on the associated activation ID. This can help assure that registration is in non-active state and cannot receive personal messages.
 
 <table>
 <tr>
@@ -221,15 +221,11 @@ Update the status of given registration based on the associated activation statu
 
 ```json
 {
-    "requestObject": {
-        "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
-        "status": "BLOCKED"
-    }
+    "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412"
 }
 ```
 
 - `activationId` - Identifier of activation.
-- `status` - Activation status.
 
 #### **Response**
 
@@ -245,7 +241,7 @@ Represents a single notification sent to the device. It provides an abstraction 
 
 ### Send Message
 
-Sends a single push message to given user via provided application (optionally to the specific device represented by given `activationId`).
+Send a single push message to given user via provided application, optionally to the specific device represented by given `activationId`.
 
 <table>
 <tr>
@@ -264,20 +260,23 @@ Sends a single push message to given user via provided application (optionally t
 {
     "requestObject": {
         "appId": 2,
-        "pushMessage": {
-            "userId": "123",
+        "message": {
             "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
-            "silent": true,
-            "personal": true,
-            "encrypted": false,
-            "message": {
+            "userId": "123",
+            "attributes": {
+                "encrypted": false,
+                "personal": true,
+                "silent": true
+            },
+            "body": {
                 "title": "Balance update",
                 "body": "Your balance is now $745.00",
                 "badge": 3,
-                "sound": "riff.wav",
+                "sound": "default",
+                "icon": "custom-icon",
                 "category": "balance-update",
                 "collapseKey": "balance-update",
-                "validUntil": "2016-10-12T11:20:04Z",
+                "validUntil": "2017-12-11T21:22:29.923Z",
                 "extras": {
                     "_comment": "Any custom data."
                 }
@@ -285,14 +284,19 @@ Sends a single push message to given user via provided application (optionally t
         }
     }
 }
+
 ```
 
-- `appID` - Application that notification is using.
-- `push` - Represents notification.
-- `silent` - Sent silent push notification (If _true_, no system UI is displayed).
-- `personal` - If _true_ and activation is not in `ACTIVE` state the message is not sent.
-- `encrypted` - If _true_, message payload is encrypted.
-- message object is described in [[here|Push-Message-Payload-Mapping]]
+- `appId` - Application that user/s is/are using.
+- `message` - Body for notification creating.
+    - `userId` - Identifier of user.
+    - `activationId` - Identifier of specific activation, that usually corresponds to the device.
+    - `attributes` - Set of boolean variables
+        - `silent` - Sent silent push notification (If _true_, no system UI is displayed).
+        - `personal` - If _true_ and activation is not in `ACTIVE` state the message is not sent.
+        - `encrypted` - If _true_, message payload is encrypted.
+    - `body` - Body object is described in [[here|Push-Message-Payload-Mapping]]
+        - See [[Push Message Payload Mapping|Push-Message-Payload-Mapping]] for details.
 
 #### **Response**
 
@@ -304,7 +308,7 @@ Sends a single push message to given user via provided application (optionally t
 
 ### Send Message Batch
 
-Sends a message message batch - each item in the batch represents a message to given user via provided application (optionally to the specific device represented by given `activationId`).
+Sends a message message batch - each item in the batch represents a message to given user. The message is sent via provided application (optionally to the specific device represented by given `activationId`).
 
 <table>
 <tr>
@@ -322,22 +326,47 @@ Sends a message message batch - each item in the batch represents a message to g
 ```json
 {
     "requestObject": {
-        "app_id": 2,
+        "appId": 2,
         "batch": [
             {
-                "userId": "123",
                 "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
-                "silent": true,
-                "personal": true,
-                "encrypted": false,
-                "message": {
+                "userId": "123",
+                "attributes": {
+                    "encrypted": false,
+                    "personal": true,
+                    "silent": true
+                },
+                "body": {
                     "title": "Balance update",
                     "body": "Your balance is now $745.00",
                     "badge": 3,
-                    "sound": "riff.wav",
+                    "sound": "default",
+                    "icon": "custom-icon",
                     "category": "balance-update",
                     "collapseKey": "balance-update",
-                    "validUntil": "2016-10-12T11:20:04Z",
+                    "validUntil": "2017-12-11T21:22:29.923Z",
+                    "extras": {
+                        "_comment": "Any custom data."
+                    }
+                }
+            },
+            {
+                "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
+                "userId": "1234",
+                "attributes": {
+                    "encrypted": false,
+                    "personal": true,
+                    "silent": true
+                },
+                "body": {
+                    "title": "Balance update",
+                    "body": "Your balance is now $745.00",
+                    "badge": 3,
+                    "sound": "default",
+                    "icon": "custom-icon",
+                    "category": "balance-update",
+                    "collapseKey": "balance-update",
+                    "validUntil": "2017-12-11T21:22:29.923Z",
                     "extras": {
                         "_comment": "Any custom data."
                     }
@@ -346,14 +375,11 @@ Sends a message message batch - each item in the batch represents a message to g
         ]
     }
 }
+
 ```
 
-- `appID` - Application that notification is using.
-- `push` - Represents notification.
-- `silent` - Sent silent push notification (If _true_, no system UI is displayed).
-- `personal` - If _true_ and activation is not in `ACTIVE` state the message is not sent.
-- `encrypted` - If _true_, message payload is encrypted.
-- message object is described in [[here|Push-Message-Payload-Mapping]]
+- `appId` - Application that user/s is/are using.
+- `batch` - List of messages, see [documentation for sending a single message](#send-message) for details
 
 #### **Response**
 
@@ -420,7 +446,8 @@ Create a campaign with application that campaign is using and certain message th
             "title": "Balance update",
             "body": "Your balance is now $745.00",
             "badge": 3,
-            "sound": "riff.wav",
+            "sound": "default",
+            "icon": "custom-icon",
             "category": "balance-update",
             "collapseKey": "balance-update",
             "validUntil": "2016-10-12T11:20:04Z",
@@ -433,7 +460,7 @@ Create a campaign with application that campaign is using and certain message th
 ```
 
 - `appId` - Identifier of application that campaign is using.
-- parameters of message object are described [[here|Push-Message-Payload-Mapping]]
+- `message` - parameters of message object are described [[here|Push-Message-Payload-Mapping]].
 
 _note: identifier of campaign is generated automatically_
 
@@ -524,7 +551,8 @@ Return details of a specific campaign.
             "title": "Balance update",
             "body": "Your balance is now $745.00",
             "badge": 3,
-            "sound": "riff.wav",
+            "sound": "default",
+            "icon": "custom-icon",
             "category": "balance-update",
             "collapseKey": "balance-update",
             "validUntil": "2016-10-12T11:20:04Z",
@@ -559,47 +587,48 @@ Return list of actually registered campaigns, based on `all` parameter. This par
 
 #### **Response**
 
-```json
+``` json
 {
     "status": "OK",
     "responseObject": [
-         {
-             "id": "10",
-             "appId": 2,
-             "sent": "false",
-             "message": {
-                 "title": "Balance update",
-                 "body": "Your balance is now $745.00",
-                 "badge": 3,
-                 "sound": "riff.wav",
-                 "category": "balance-update",
-                 "collapseKey": "balance-update",
-                 "validUntil": "2016-10-12T11:20:04Z",
-                 "extras": {
-                     "_comment": "Any custom data."
-                 }
-             }
-        }, {
-            "id": "11",
-            "appId": 3,
-            "sent": "true",
+        {
+            "id": "10",
+            "appId": 2,
+            "sent": "false",
             "message": {
                 "title": "Balance update",
-                "body": "Your balance is now $300.00",
+                "body": "Your balance is now $745.00",
                 "badge": 3,
-                "sound": "riff.wav",
+                "sound": "default",
+                "icon": "custom-icon",
                 "category": "balance-update",
                 "collapseKey": "balance-update",
-                "validUntil": "2017-10-12T11:20:04Z",
+                "validUntil": "2016-10-12T11:20:04Z",
                 "extras": {
                     "_comment": "Any custom data."
                 }
             }
-        }
-    ]
-}
+            }, {
+                "id": "11",
+                "appId": 3,
+                "sent": "true",
+                "message": {
+                    "title": "Balance update",
+                    "body": "Your balance is now $300.00",
+                    "badge": 3,
+                    "sound": "default",
+                    "icon": "custom-icon",
+                    "category": "balance-update",
+                    "collapseKey": "balance-update",
+                    "validUntil": "2017-10-12T11:20:04Z",
+                    "extras": {
+                        "_comment": "Any custom data."
+                    }
+                }
+            }
+        ]
+    }
 ```
-
 - array of campaigns
 - `id` - Identifier of campaign.
 - `appId` - Identifier of application that campaign is using.

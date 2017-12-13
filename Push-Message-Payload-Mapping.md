@@ -11,6 +11,7 @@ public class PushMessageBody {
     private String body;
     private Integer badge;
     private String sound;
+    private String icon;
     private String category;
     private String collapseKey;
     private Date validUntil;
@@ -23,16 +24,18 @@ public class PushMessageBody {
 
 Attributes of the abstract push message object are mapped to APNS payload in following way:
 
-| Abstract Message Attribute      | APNS Mapped Attributes |
-|---------------------------------|------------------------|
-| `title`                         | `aps.alert.title`      |
-| `body`                          | `aps.alert.body`       |
-| `badge`                         | `aps.badge`            |
-| `category`                      | `aps.category`         |
-| `sound`                         | `aps.sound`            |
-| `collapseKey`                   | `aps.thread-id`        |
-| `validUntil`                    | Message expiration time on APNS servers (technical attribute), mapped to `apns-expiration` HTTP header. |
-| `extras[key:value]`             | _custom payload keys_  |
+
+| Abstract Message Attributes | APNS Mapped Attributes  |
+|-----------------------------|-------------------------|
+| `title`                     | `aps.alert.title`       |
+| `body`                      | `aps.alert.body`        |
+| `badge`                     | `aps.badge`             |
+| `category`                  | `aps.category`          |
+| `sound`                     | `aps.sound`             |
+| `icon`                      | _ignored_               |
+| `extras`                    | `[key:value]` custom data|
+| `collapseKey`               | `aps.thread-id`         |
+| `validUntil`                | Message expiration time on APNS servers (technical attribute), mapped to apns-expiration HTTP header.|
 
 For the documentation of the APNS payload reference, please read the official Apple documentation:
 
@@ -53,9 +56,10 @@ Attributes of the abstract push message object are mapped to FCM payload in foll
 | `badge`                         | _ignored_              |
 | `category`                      | `notification.tag`     |
 | `sound`                         | `notification.sound`   |
+| `icon`                          | `notification.icon`
 | `collapseKey`                   | `collapse_key`         |
 | `validUntil`                    | _ignored_              |
-| `extras[key:value]`             | `data`                 |
+| `extras`                        | `data`                 |
 
 For the documentation of the FCM payload reference, please read the official Google documentation:
 
