@@ -15,3 +15,24 @@ powerauth.push.service.fcm.proxy.port=8080
 powerauth.push.service.fcm.proxy.username=
 powerauth.push.service.fcm.proxy.password=
 ```
+
+You need to set these properties according to your deployment model. For example, if you are running push server in Tomcat, add these properties in `powerauth-push-server.xml` context file placed in `${CATALINA_HOME}/conf/Catalina/localhost` folder, like so:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+
+    <!-- ... other configurations ... -->
+
+    <!-- APNS -->
+    <Parameter name="powerauth.push.service.apns.proxy.enabled" value="true"/>
+    <Parameter name="powerauth.push.service.apns.proxy.url" value="10.64.0.99"/>
+    <Parameter name="powerauth.push.service.apns.proxy.port" value="8088"/>
+
+    <!-- FCM -->
+    <Parameter name="powerauth.push.service.fcm.proxy.enabled" value="true"/>
+    <Parameter name="powerauth.push.service.fcm.proxy.url" value="10.64.0.99"/>
+    <Parameter name="powerauth.push.service.fcm.proxy.port" value="8088"/>
+
+</Context>
+```
