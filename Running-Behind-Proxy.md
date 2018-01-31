@@ -1,6 +1,6 @@
 In case you would like to run push server behind a proxy, you need to configure following properties, otherwise service clients will not be able to resolve DNS records for APNS / FCM services:
 
-```
+```bash
 # APNs Configuration
 powerauth.push.service.apns.proxy.enabled=false
 powerauth.push.service.apns.proxy.url=127.0.0.1
