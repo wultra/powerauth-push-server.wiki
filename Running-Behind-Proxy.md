@@ -16,7 +16,9 @@ powerauth.push.service.fcm.proxy.username=
 powerauth.push.service.fcm.proxy.password=
 ```
 
-You need to set these properties according to your deployment model. For example, if you are running push server in Tomcat, add these properties in `powerauth-push-server.xml` context file placed in `${CATALINA_HOME}/conf/Catalina/localhost` folder, like so:
+In case the `*.username` value is empty, authentication is not used. Otherwise, username and password is used for the authentication with proxy.
+
+Of course, you need to set the properties according to your deployment model. For example, if you are running push server in Tomcat, add these properties in `powerauth-push-server.xml` context file placed in `${CATALINA_HOME}/conf/Catalina/localhost` folder, like so:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
