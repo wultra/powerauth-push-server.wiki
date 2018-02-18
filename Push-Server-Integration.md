@@ -17,7 +17,7 @@ In order to be able to implement integration easily, add Push Server client Mave
 <dependency>
     <groupId>io.getlime.security</groupId>
     <artifactId>powerauth-push-server-client</artifactId>
-    <version>0.14.0</version>
+    <version>${powerauth.push-server.version}</version>
 </dependency>
 ```
 
