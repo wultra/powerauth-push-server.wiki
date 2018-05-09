@@ -16,7 +16,7 @@ In order to be able to implement integration easily, add Push Server client Mave
 ```xml
 <dependency>
     <groupId>io.getlime.security</groupId>
-    <artifactId>powerauth-push-server-client</artifactId>
+    <artifactId>powerauth-push-client</artifactId>
     <version>${powerauth.push-server.version}</version>
 </dependency>
 ```
@@ -44,7 +44,7 @@ public class PowerAuthPushConfiguration {
 
 ### Prepare the Device Registration Endpoint
 
-In order to implement generic device registration, implement a custom registration RESTful Endpoint that calls the Push Server under the hood, like so:
+In order to implement generic device registration, implement a custom registration RESTful Endpoint that calls the Push Server under the hood, for example like so:
 
 ```java
 @Controller
@@ -91,25 +91,33 @@ The code checks for `PowerAuthApiAuthentication` instance in the security contex
 Push Producer Application is any application that sends push notification request. The purpose of the producer applications is to call service for push notification sending (single or batch):
 
 ```java
-// Prepare push message body
+// Prepare push message object
 PushMessage push = new PushMessage();
 push.setUserId("123");
-push.setSilent(false);
-push.setPersonal(true);
-push.setEncrypted(true); // experimental
-push.getMessage().setTitle("Balance update");
-push.getMessage().setBody("Your balance is now $745.00");
-push.getMessage().setSound("default");
-push.getMessage().setBadge(1);
-push.getMessage().setCategory("balance");
-push.getMessage().setCollapseKey("balance");
-push.getMessage().setValidUntil(ISODate("2016-10-12T11:20:04Z").date());
+
+// Set push message attributes
+push.getAttributes().setSilent(false);
+push.getAttributes().setPersonal(true);
+push.getAttributes().setEncrypted(true); // experimental
+
+// Set push message body
+PushMessageBody body = new PushMessageBody();
+body.setTitle("Balance update");
+body.setBody("Your balance is now $745.00");
+body.setSound("default");
+body.setBadge(1);
+body.setCategory("balance");
+body.setCollapseKey("balance");
+body.setValidUntil(ISODate("2016-10-12T11:20:04Z").date());
 
 // Add custom message data attributes
 Map<String,Object> extras = new HashMap<>();
 extras.put("customKey", "customValue");
 extras.put("customDate", new Date());
-push.getMessage().setExtras(extras);
+body.setExtras(extras);
+
+// Set the new push message body
+push.setBody(body);
 
 // Send single push message
 pushServerClient.sendNotification(APP_ID, push);
@@ -118,4 +126,23 @@ pushServerClient.sendNotification(APP_ID, push);
 List<PushMessage> messageList = new ArrayList<>();
 messageList.add(push);
 pushServerClient.sendNotificationBatch(APP_ID, messageList);
+```
+
+## Other Tasks
+
+### Disabling SSL Certificate Validation
+
+In testing or development environments, you may disable SSL validation by setting an attribute when creating `PushServerClient` bean. Make sure that this setting is not used in production environment.
+
+```java
+@Bean
+public PushServerClient pushServerClient() {
+    PushServerClient client = new PushServerClient();
+    client.setServiceBaseUrl(powerAuthPushServiceUrl);
+    // whether invalid SSL certificates should be accepted
+    if (acceptInvalidSslCertificate) {
+        sslConfigurationService.trustAllCertificates();
+    }
+    return client;
+}
 ```
