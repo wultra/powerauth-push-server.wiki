@@ -3,7 +3,7 @@ layout: page
 title: PowerAuth Push Server
 ---
 
-PowerAuth Push Server is an optional application that facilitates sending APNs / FCM messages alongside the [PowerAuth Server](https://github.com/lime-company/lime-security-powerauth) installation. It uses PowerAuth Server to obtain information about users, device activation state and to provide extra security features.
+PowerAuth Push Server is an optional application that facilitates sending APNs / FCM messages alongside the [PowerAuth Server](https://github.com/lime-company/powerauth-server) installation. It uses PowerAuth Server to obtain information about users, device activation state and to provide extra security features.
 
 ## Deployment tutorials
 
