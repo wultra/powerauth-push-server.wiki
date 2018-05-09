@@ -17,7 +17,7 @@ You can download the latest `powerauth-push-server.war` at the releases page:
 
 The PowerAuth Push Server requires several new tables to be set up - refer to the separate documentation for the detailed description of these tables:
 
-- [PowerAuth Push Server Database Structure](Push-Server-Database.html)
+- [PowerAuth Push Server Database Structure](./Push-Server-Database)
 
 The new tables may or may not reside in the same database that you use for your PowerAuth deployment.
 
@@ -79,7 +79,7 @@ If this flag is set to `true`, push server will use a key in `data` payload for 
 
 ### Running Behind Proxy
 
-In order to run PowerAuth Push server behind the proxy, you simply need to configure additional properties. See [Running Behind Proxy](Running-Behind-Proxy.html) chapter for details.
+In order to run PowerAuth Push server behind the proxy, you simply need to configure additional properties. See [Running Behind Proxy](./Running-Behind-Proxy) chapter for details.
 
 ### Disabling SSL Validation During Development
 

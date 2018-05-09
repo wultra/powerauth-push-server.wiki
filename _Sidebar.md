@@ -1,18 +1,18 @@
 **Deployment Tutorials**
 
 - [Home](./)
-- [Deploy Push Server](./Deploying-Push-Server.html)
+- [Deploy Push Server](./Deploying-Push-Server)
 
 **Integration Tutorials**
 
-- [Integrate with Push Server](./Push-Server-Integration.html)
+- [Integrate with Push Server](./Push-Server-Integration)
 
 **Reference Manual**
 
-- [Push Server RESTful API](./Push-Server-API.html)
-- [Push Server Database Structure](./Push-Server-Database.html)
+- [Push Server RESTful API](./Push-Server-API)
+- [Push Server Database Structure](./Push-Server-Database)
 
 **Technical Topics**
 
-- [Mapping Abstract Payload to APNS/FCM](./Push-Message-Payload-Mapping.html)
-- [Running Behind Proxy](./Running-Behind-Proxy.html)
+- [Mapping Abstract Payload to APNS/FCM](./Push-Message-Payload-Mapping)
+- [Running Behind Proxy](./Running-Behind-Proxy)

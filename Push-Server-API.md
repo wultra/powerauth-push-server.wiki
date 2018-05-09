@@ -301,8 +301,8 @@ Send a single push message to given user via provided application, optionally to
         - `silent` - Sent silent push notification (If _true_, no system UI is displayed).
         - `personal` - If _true_ and activation is not in `ACTIVE` state the message is not sent.
         - `encrypted` - If _true_, message payload is encrypted.
-    - `body` - Body object is described in [here](Push-Message-Payload-Mapping.html)
-        - See [Push Message Payload Mapping](Push-Message-Payload-Mapping.html) for details.
+    - `body` - Body object is described in [here](./Push-Message-Payload-Mapping)
+        - See [Push Message Payload Mapping](./Push-Message-Payload-Mapping) for details.
 
 #### **Response**
 
@@ -418,7 +418,7 @@ Sends a message message batch - each item in the batch represents a message to g
 
 ## Campaign
 
-Used for informing closed group of users about some certain announcement containing message object described [here](Push-Message-Payload-Mapping.html).
+Used for informing closed group of users about some certain announcement containing message object described [here](./Push-Message-Payload-Mapping).
 
 Further campaign comes with:
 
@@ -467,7 +467,7 @@ Create a campaign with application that campaign is using and certain message th
 ```
 
 - `appId` - Identifier of application that campaign is using.
-- `message` - parameters of message object are described [here](Push-Message-Payload-Mapping.html).
+- `message` - parameters of message object are described [here](./Push-Message-Payload-Mapping).
 
 _note: identifier of campaign is generated automatically_
 
@@ -574,7 +574,7 @@ Return details of a specific campaign.
 - `id` - Identifier of campaign.
 - `appId` - Identifier of application that campaign is using.
 - `sent` - Indicator if campaign was sent.
-- `message` - parameters of message object are described [here](Push-Message-Payload-Mapping.html).
+- `message` - parameters of message object are described [here](./Push-Message-Payload-Mapping).
 
 ### Get List Of Campaigns
 
@@ -640,7 +640,7 @@ Return list of actually registered campaigns, based on `all` parameter. This par
 - `id` - Identifier of campaign.
 - `appId` - Identifier of application that campaign is using.
 - `sent` - Indicator if campaign was sent.
-- `message` - parameters of message object are described [here](Push-Message-Payload-Mapping.html).
+- `message` - parameters of message object are described [here](./Push-Message-Payload-Mapping).
 
 ### Add Users To Campaign
 

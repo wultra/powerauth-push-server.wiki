@@ -7,16 +7,16 @@ PowerAuth Push Server is an optional application that facilitates sending APNs /
 
 ## Deployment tutorials
 
-- [Deploy PowerAuth Push Server](Deploying-Push-Server.html)
+- [Deploy PowerAuth Push Server](Deploying-Push-Server)
 
 ## Integration tutorials
 
-- [Integrate Your Applications With PowerAuth Push Server](Push-Server-Integration.html)
+- [Integrate Your Applications With PowerAuth Push Server](Push-Server-Integration)
 
 ## Reference manual
 
-- [PowerAuth Push Server RESTful API](Push-Server-API.html)
-- [PowerAuth Push Server Database Structure](Push-Server-Database.html)
+- [PowerAuth Push Server RESTful API](Push-Server-API)
+- [PowerAuth Push Server Database Structure](Push-Server-Database)
 
 # License
 
