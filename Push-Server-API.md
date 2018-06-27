@@ -111,6 +111,8 @@ Send a system status response, with basic information about the running applicat
         "applicationName" : "powerauth-push",
         "applicationDisplayName" : "PowerAuth 2.0 Push Server",
         "applicationEnvironment" : "",
+        "version" : "0.19.0",
+        "buildTime" : "2017-03-11T12:37:49Z",
         "timestamp" : "2017-03-14T14:54:14Z"
     }  
 }
@@ -119,6 +121,8 @@ Send a system status response, with basic information about the running applicat
 - `applicationName` - Application name.
 - `applicationDisplayName` - Application display name.
 - `applicationEnvironment` - Application environment.
+- `version` - Version of Push server.
+- `buildTime` - Timestamp when the powerauth-push-server.war file was built.
 - `timestamp` - Current time on application.
 
 ## Device
