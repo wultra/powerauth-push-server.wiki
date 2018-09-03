@@ -5,4 +5,4 @@ title: Migration Instructions
 
 This page contains PowerAuth Push Server migration instructions.
 
-- [PowerAuth Server 0.21.0](./PowerAuth-Server-0.21.0)
+- [PowerAuth Push Server 0.21.0](./PowerAuth-Push-Server-0.21.0)
