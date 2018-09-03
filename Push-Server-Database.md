@@ -40,7 +40,7 @@ Here are the [bootstrap schemes for MySQL and Oracle](https://github.com/lime-co
 
 ### Push Service Credentials Table
 
-**Table name**: `push_credential`
+**Table name**: `push_app_credentials`
 
 **Purpose**: Stores per-app credentials used for communication with APNs / FCM.
 
@@ -54,8 +54,8 @@ Here are the [bootstrap schemes for MySQL and Oracle](https://github.com/lime-co
 | ios_private_key | BLOB | - | Binary representation of P8 file with private key used for Apple's APNs service. |
 | ios_team_id | VARCHAR(255) | - | Team ID used for sending push notifications. |
 | ios_bundle | VARCHAR(255) | - | Application bundle ID, used as a APNs "topic". |
-| android_server_key | TEXT | - | Base64 encoded token (SERVER_KEY) used for Google's FCM service. |
-| android_bundle | VARCHAR(255) | - | Application package name, used as a reference to application. |
+| android_private_key | BLOB | - | Firebase service account private key used when obtaining access tokens for FCM HTTP v1 API. |
+| android_project_id | VARCHAR(255) | - | Firebase project ID, used when sending push messages using FCM. |
 
 ### Push Messages Table
 
