@@ -2,6 +2,7 @@
 
 - [Home](./)
 - [Deploy Push Server](./Deploying-Push-Server)
+- [Migration Instructions](./Migration-Instructions)
 
 **Integration Tutorials**
 
