@@ -11,8 +11,8 @@ Following DB changes occurred between version 0.19.0 and 0.21.0:
 
 ## Updated database columns for FCM
 
-* Table `push_app_credentials` - added column `android_project_id` which contains the Firebase project ID.
 * Table `push_app_credentials` - added column `android_private_key` which contains the Firebase service account private key used when obtaining access tokens for FCM HTTP v1 API.
+* Table `push_app_credentials` - added column `android_project_id` which contains the Firebase project ID.
 * Table `push_app_credentials` - dropped column `android_server_key` which was used by legacy FCM HTTP API.
 * Table `push_app_credentials` - dropped column `android_bundle` which was replaced by `android_project_id`.
 
