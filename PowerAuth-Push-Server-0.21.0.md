@@ -41,3 +41,14 @@ alter table push_app_credentials add `android_project_id` varchar(255) DEFAULT N
 alter table push_app_credentials drop column `android_server_key`;
 alter table push_app_credentials drop column `android_bundle`;
 ```
+
+## Dropped database columns for legacy old end-to-end encryption support
+DB migration script for Oracle and MySQL
+```sql
+--
+--   Dropped columns for legacy end-to-end encryption
+--
+
+ALTER TABLE PUSH_DEVICE_REGISTRATION DROP COLUMN ENCRYPTION_KEY;
+ALTER TABLE PUSH_DEVICE_REGISTRATION DROP COLUMN ENCRYPTION_KEY_INDEX;
+```
