@@ -38,6 +38,6 @@ DB migration script for MySQL:
 
 alter table push_app_credentials add `android_private_key` blob DEFAULT NULL;
 alter table push_app_credentials add `android_project_id` varchar(255) DEFAULT NULL;
-alter table push_app_credentials drop `android_server_key`;
-alter table push_app_credentials drop `android_bundle`;
+alter table push_app_credentials drop column `android_server_key`;
+alter table push_app_credentials drop column `android_bundle`;
 ```
