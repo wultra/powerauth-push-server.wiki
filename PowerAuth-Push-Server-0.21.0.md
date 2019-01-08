@@ -61,7 +61,7 @@ You can apply following database indexes to improve database performance of Push
 
 The DDL script is identical for all supported databases:
 
-```
+```sql
 CREATE UNIQUE INDEX PUSH_APP_CRED_APP ON PUSH_APP_CREDENTIALS(APP_ID);
 
 CREATE INDEX PUSH_DEVICE_APP_TOKEN ON PUSH_DEVICE_REGISTRATION(APP_ID, PUSH_TOKEN);
