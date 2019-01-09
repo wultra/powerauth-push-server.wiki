@@ -78,8 +78,8 @@ CREATE INDEX PUSH_CAMPAIGN_USER_DETAIL ON PUSH_CAMPAIGN_USER(USER_ID);
 
 ## Disabling storing of messages
 
-You can speed up push message delivery by disabling storing of sent messages in database using following property:
+Push server no longer stores sent push messages. You can enable storing of sent messages in database using following property:
 
 ```
-powerauth.push.service.message.storage.enabled=false
+powerauth.push.service.message.storage.enabled=true
 ```
