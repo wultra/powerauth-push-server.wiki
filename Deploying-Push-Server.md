@@ -47,12 +47,12 @@ powerauth.service.url=http://localhost:8080/powerauth-java-server/soap
 
 There are several optional configuration options you may want to set up.
 
-### Disabling storing of messages
+### Enabling storing of sent push messages
 
-You can speed up push message delivery by disabling storing of sent messages in database using following property:
+You can enable storing of sent messages in database using following property:
 
 ```
-powerauth.push.service.message.storage.enabled=false
+powerauth.push.service.message.storage.enabled=true
 ```
 
 ### APNS Environment Configuration
