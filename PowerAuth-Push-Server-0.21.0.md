@@ -75,3 +75,11 @@ CREATE INDEX PUSH_CAMPAIGN_SENT ON PUSH_CAMPAIGN(IS_SENT);
 CREATE INDEX PUSH_CAMPAIGN_USER_CAMPAIGN ON PUSH_CAMPAIGN_USER(CAMPAIGN_ID, USER_ID);
 CREATE INDEX PUSH_CAMPAIGN_USER_DETAIL ON PUSH_CAMPAIGN_USER(USER_ID);
 ```
+
+## Disabling storing of messages
+
+You can speed up push message delivery by disabling storing of sent messages in database using following property:
+
+```
+powerauth.push.service.message.storage.enabled=false
+```
