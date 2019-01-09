@@ -76,7 +76,7 @@ CREATE INDEX PUSH_CAMPAIGN_USER_CAMPAIGN ON PUSH_CAMPAIGN_USER(CAMPAIGN_ID, USER
 CREATE INDEX PUSH_CAMPAIGN_USER_DETAIL ON PUSH_CAMPAIGN_USER(USER_ID);
 ```
 
-## Disabling storing of messages
+## Storing of sent push messages disabled by default
 
 Push server no longer stores sent push messages. You can enable storing of sent messages in database using following property:
 
