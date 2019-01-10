@@ -83,3 +83,11 @@ Push server no longer stores sent push messages. You can enable storing of sent 
 ```
 powerauth.push.service.message.storage.enabled=true
 ```
+
+## Configuration of Push service URL
+
+Push server contains a new REST API which needs to be configured in case Push Server runs on non-standard port, non-standard context path or uses HTTPS. You can configure the service URL using following property:
+
+```
+powerauth.push.service.url=http://localhost:8080/powerauth-push-server
+```
