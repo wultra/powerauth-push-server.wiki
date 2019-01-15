@@ -94,7 +94,7 @@ powerauth.push.service.url=http://localhost:8080/powerauth-push-server
 
 ## Migration to FCM HTTP API v1
 
-Push server in version 0.21.0 started to use [FCM HTTP API v1](https://firebase.google.com/docs/cloud-messaging/migrate-v1).
+Push server started to use [FCM HTTP API v1](https://firebase.google.com/docs/cloud-messaging/migrate-v1) in version 0.21.0.
 
 The configuration parameters have changed for FCM HTTP API v1:
 - `Private key` needs to be configured instead of server key (which was removed from configuration).
