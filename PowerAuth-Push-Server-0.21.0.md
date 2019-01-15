@@ -91,3 +91,14 @@ Push server contains a new REST API. In case you need to use the web interface o
 ```
 powerauth.push.service.url=http://localhost:8080/powerauth-push-server
 ```
+
+## Migration to FCM HTTP API v1
+
+Push server in version 0.12.0 started to use [FCM HTTP API v1](https://firebase.google.com/docs/cloud-messaging/migrate-v1).
+
+The configuration parameters have changed for FCM HTTP API v1:
+- *Private key* needs to be configured instead of server key (removed from configuration).
+- *Project ID* needs to be configured.
+
+You can obtain both parameters from [Firebase Console](https://console.firebase.google.com). The project ID is visible in *Project Settings* | *General*. The private key can be generated using *Project Settings* | *Service Accounts* | *Firebase Admin SDK*, as described in [FCM documentation](https://firebase.google.com/docs/cloud-messaging/auth-server).
+
