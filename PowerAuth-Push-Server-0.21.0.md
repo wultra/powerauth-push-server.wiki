@@ -86,7 +86,7 @@ powerauth.push.service.message.storage.enabled=true
 
 ## Configuration of Push service URL
 
-Push server contains a new REST API. In case you need to use the web interface of the push server, the following property needs to be configured in case Push Server runs on non-standard port, non-standard context path or uses HTTPS. You can configure the service URL using following property:
+Push server contains a new REST API which needs to be configured in case Push Server runs on non-standard port, non-standard context path or uses HTTPS. You can configure the service URL using following property:
 
 ```
 powerauth.push.service.url=http://localhost:8080/powerauth-push-server
