@@ -1,5 +1,5 @@
 ***
-**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/Running-Behind-Proxy**
+**PowerAuth Push Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/Running-Behind-Proxy**
 
 **Please use the new developer portal to access documentation.**
 ***

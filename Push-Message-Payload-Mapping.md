@@ -1,5 +1,5 @@
 ***
-**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/Push-Message-Payload-Mapping**
+**PowerAuth Push Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/Push-Message-Payload-Mapping**
 
 **Please use the new developer portal to access documentation.**
 ***
