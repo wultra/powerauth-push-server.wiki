@@ -1,7 +1,9 @@
----
-layout: page
-title: Migration from 0.19.0 to 0.21.0
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/PowerAuth-Push-Server-0.21.0**
+
+**Please use the new developer portal to access documentation.**
+***
+
 
 This guide contains instructions for migration from PowerAuth Push Server version 0.19.0 to version 0.21.0.
 

@@ -1,7 +1,8 @@
----
-layout: page
-title: Deploying Push Server
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/Deploying-Push-Server**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Push Server is a Java EE application (packaged as an executable WAR file) that can be used to send push notifications to iOS or Android devices. This chapter explains what steps need to be taken in order to deploy PowerAuth Push Server.
 

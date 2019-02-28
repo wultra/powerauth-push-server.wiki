@@ -1,7 +1,8 @@
----
-layout: page
-title: Push Message Payload Mapping
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/Push-Message-Payload-Mapping**
+
+**Please use the new developer portal to access documentation.**
+***
 
 The push server provides a convenient wrapper on top of the push messages sent to various platforms (APNS, FCM). This chapter describes what fields of the abstract push message are mapped to particular fields of APNS or FCM payload.
 

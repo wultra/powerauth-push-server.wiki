@@ -1,7 +1,8 @@
----
-layout: page
-title: PowerAuth Push Server
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/**
+
+**Please use the new developer portal to access documentation.**
+***
 
 PowerAuth Push Server is an optional application that facilitates sending APNs / FCM messages alongside the [PowerAuth Server](https://github.com/lime-company/powerauth-server) installation. It uses PowerAuth Server to obtain information about users, device activation state and to provide extra security features.
 

@@ -1,7 +1,8 @@
----
-layout: page
-title: Migration Instructions
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/Migration-Instructions**
+
+**Please use the new developer portal to access documentation.**
+***
 
 This page contains PowerAuth Push Server migration instructions.
 

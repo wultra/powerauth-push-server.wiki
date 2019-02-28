@@ -1,7 +1,8 @@
----
-layout: page
-title: Push Server Database
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/Push-Server-Database**
+
+**Please use the new developer portal to access documentation.**
+***
 
 PowerAuth Push Server requires several new database tables in order to work.
 

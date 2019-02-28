@@ -1,7 +1,9 @@
----
-layout: page
-title: Push Server API
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/Push-Server-API**
+
+**Please use the new developer portal to access documentation.**
+***
+
 
 Push Server provides a simple to use RESTful API for the 3rd party integration purposes. The API contains methods related with:
 

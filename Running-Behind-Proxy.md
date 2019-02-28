@@ -1,7 +1,8 @@
----
-layout: page
-title: Running Behind Proxy
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/Running-Behind-Proxy**
+
+**Please use the new developer portal to access documentation.**
+***
 
 In case you would like to run push server behind a proxy, you need to configure following properties, otherwise service clients will not be able to resolve DNS records for APNS / FCM services:
 
