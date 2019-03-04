@@ -1,5 +1,5 @@
 ***
-**PowerAuth Push Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-push-server/Push-Server-Integration**
+**PowerAuth Push Server documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-push-server/Push-Server-Integration**
 
 **Please use the new developer portal to access documentation.**
 ***
